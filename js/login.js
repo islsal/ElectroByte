@@ -36,7 +36,7 @@ pinInput.focus();
 
 enterButton.onclick=()=>{
 
-if(pinInput.value==="1234"){
+if(pinInput.value==="1216"){
 
 window.location.href="crm/index.html";
 
