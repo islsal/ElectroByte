@@ -1,0 +1,14 @@
+node_modules/
+data/
+.env
+*.zip
+legacy/
+
+private/secrets/
+
+backups/
+verification/
+private/*.before-*
+server/*before*
+
+tests/
