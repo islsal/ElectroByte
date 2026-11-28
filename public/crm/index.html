@@ -1386,7 +1386,7 @@ document.getElementById('countOverdue').textContent=orders.filter(overdueOrder).
           <span class="order-id" onclick="event.stopPropagation();copyToClipboard('№${o.autoId}')" title="Нажми чтобы скопировать">№${o.autoId || '0000'}</span>
           <span class="order-category">${esc(o.category || '')}</span>
           <span class="order-phone" onclick="event.stopPropagation();onPhoneClick('${esc(o.phone)}')" title="1 клик — скопировать, 2 клика — позвонить">${esc(formatPhone(o.phone))}</span>
-          <span class="order-model">${esc(fullModel(o))}</span><span class="tag">${esc(REPAIR_STAGES[orderStage(o)])}</span>
+          <span class="order-model">${esc(fullModel(o))}</span>
           <span class="status ${o.status}">${statusLabel}</span>
           <span class="order-price">${priceDisplay}</span>
         </div>
