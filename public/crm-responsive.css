@@ -1,0 +1,112 @@
+/* ElectroByte CRM: shared brand palette and touch layouts. */
+html { touch-action: manipulation; }
+button, a, .tile, .order, .order-phone, .order-id { touch-action: manipulation; }
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[data-theme="light"] {
+  --bg: #f5f7fa; --bg-soft: #e7eef7; --surface: #fff; --surface-2: #edf3f9;
+  --border: #ccd8e6; --border-strong: #a9bed5; --text: #0b1d3e;
+  --text-dim: #344963; --text-mute: #526982; --accent: #075e99; --accent-hover: #084b79;
+  --success: #157547; --warning: #995700; --danger: #ba332b;
+  --chip-bg: #e1f3ff; --chip-text: #075e99;
+  color-scheme: light;
+}
+[data-theme="dark"] { color-scheme: dark; }
+header { background: #0b1d3e; border-bottom-color: #29415f; }
+header .search input { background: #122a4a; color: #fff; border-color: #3e5775; }
+header .search input::placeholder { color: #b7c8dd; }
+header .nav-tabs { background: #122a4a; border-color: #3e5775; }
+header .nav-tab { color: #c5d8ef; }
+header .nav-tab:hover { color: #fff; }
+header .nav-tab.active { background: #00b3ff; color: #0b1d3e; }
+header .cloud-status, header .theme-toggle { background: #122a4a; color: #dce9fa; border-color: #3e5775; }
+.btn-primary { background: #ff6a00; color: #0b1d3e; }
+.btn-primary:hover { background: #ff852e; }
+.v2-banner { align-items: center; padding: 10px 24px; border-bottom: 1px solid #29415f; }
+.v2-banner button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid #4f739a; border-radius: 12px; background: #163653; color: #edf7ff; font-family: inherit; font-size: 14px; font-weight: 600; transition: background .18s, border-color .18s; }
+.v2-banner button::before { content: '↗'; color: #6bd6ff; font-size: 20px; line-height: 1; }
+.v2-banner button:hover { background: #20476b; border-color: #6bd6ff; }
+.request-card > div { min-width: 0; overflow-wrap: anywhere; }
+.order-model, .part-name, .client-order, .history-log, .client-event { overflow-wrap: anywhere; }
+.client-event > div { min-width: 0; }
+@media (max-width: 1000px) {
+  header { gap: 12px; }
+  .nav-tabs { order: 4; width: 100%; }
+  .nav-tab { flex: 1; min-height: 44px; }
+  .header-actions { flex-wrap: nowrap; }
+}
+@media (max-width: 700px) {
+  header { position: relative; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .crm-brand { width: 200px; height: 48px; margin: auto; }
+  .search { width: 100%; min-width: 0; max-width: none; }
+  header > .search, header > .nav-tabs, header > .header-actions { order: initial; }
+  .search input { min-height: 48px; font-size: 16px; }
+  .nav-tabs { order: initial; width: 100%; gap: 2px; }
+  .nav-tab { font-size: 13px; padding: 8px 5px; }
+  .header-actions { margin: 0; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; }
+  .header-actions > .btn-primary { grid-column: 1 / -1; justify-content: center; }
+  .cloud-status { font-family: inherit; width: fit-content; max-width: 100%; font-size: 13px; }
+  .theme-toggle { width: 44px; height: 44px; }
+  .v2-banner { padding: 10px 16px; gap: 12px; }
+  .v2-banner > span { font-size: 12px; max-width: 160px; }
+  .v2-banner button { white-space: nowrap; padding: 10px 12px; }
+  .container { padding: 16px 16px 36px; }
+  .requests-panel { margin: 10px auto; padding: 0 16px; }
+  .requests-panel summary { padding: 14px 0; font-size: 16px; }
+  .request-card { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+  .request-card .btn { justify-content: center; }
+  .tiles { gap: 12px; margin-bottom: 16px; }
+  .tile { padding: 16px; }
+  .tile-label { font-size: 12px; }
+  .tile-value { font-size: 28px; }
+  .card-header, .card-body { padding: 14px 12px; }
+  .card-header > div { min-width: 0; flex-wrap: wrap; max-width: 100%; }
+  .sort-select { min-height: 44px; max-width: 100%; font-size: 16px; }
+  .btn { min-height: 44px; justify-content: center; }
+  .order { padding: 16px 12px; }
+  .order-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 8px; align-items: center; }
+  .order-id { justify-self: start; max-width: 100%; }
+  .order-category { font-size: 11px; letter-spacing: 0; text-align: right; overflow-wrap: anywhere; max-width: 150px; }
+  .order-phone, .order-model { grid-column: 1 / -1; min-width: 0; }
+  .order-phone { font-size: 17px; }
+  .order-model { font-size: 16px; }
+  .order-actions > .btn { flex: 1; }
+  .order-delete { opacity: 1; width: 40px; height: 40px; top: auto; bottom: 8px; right: 8px; }
+  .order:has(.order-delete) { padding-bottom: 48px; }
+  .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fin-card { padding: 14px 12px; min-width: 0; }
+  .fin-value { font-size: 20px; overflow-wrap: anywhere; }
+  .fin-label { font-size: 12px; }
+  .period-tabs { flex-wrap: wrap; }
+  .period-tab { min-height: 44px; }
+  .part-item { min-width: 0; }
+  .warehouse-heading { display: none; }
+  .warehouse-item { grid-template-columns: minmax(0, 1fr) auto !important; padding: 16px 12px; gap: 14px 8px; }
+  .warehouse-item .part-name { grid-column: 1 / -1; }
+  .warehouse-item > div:nth-child(2) { grid-column: 1 / -1; justify-self: start; }
+  .warehouse-buy, .warehouse-sell { text-align: left !important; }
+  .warehouse-buy::before { content: 'Закупка: '; font-family: inherit; color: var(--text-dim); }
+  .warehouse-sell::before { content: 'Продажа: '; font-family: inherit; color: var(--text-dim); }
+  .warehouse-item > button { grid-column: 1 / -1; }
+  .modal-overlay { padding: 12px; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .modal { min-width: 0; width: 100%; padding: 20px 16px; border-radius: 16px; }
+  .modal h3 { font-size: 22px; padding-bottom: 14px; }
+  .form-row, .form-row-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .field { min-width: 0; }
+  .field input, .field select, .field textarea { min-width: 0; max-width: 100%; min-height: 48px; font-size: 16px; }
+  .field input[type="date"] { appearance: none; -webkit-appearance: none; }
+  .modal-actions { position: static; margin-top: 20px; padding: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--border); }
+  .modal-actions .btn { white-space: normal; padding: 10px; }
+  .modal-actions .btn-danger { grid-column: 1 / -1; margin-right: 0; }
+  .checkbox-line { align-items: flex-start; }
+  .checkbox-line input { flex-shrink: 0; }
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .client-event { flex-direction: column; gap: 6px; }
+  .client-event time { min-width: 0; }
+  #historyLogSection { padding: 14px; }
+  .client-order { flex-wrap: wrap; }
+  .issue-row { gap: 12px; }
+  .issue-row .value { text-align: right; }
+  .issue-row.total .value { font-size: 22px; }
+}
+
