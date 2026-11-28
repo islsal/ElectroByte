@@ -263,7 +263,7 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
 .crm-brand{display:flex;align-items:center;gap:8px;width:210px;flex-shrink:0}.crm-brand img:first-child{width:55px;border-radius:8px}.crm-brand img:last-child{width:145px}.tile[data-tab=history]{display:none}.tiles{grid-template-columns:repeat(2,1fr)}
 :root{--accent:#00B3FF;--accent-hover:#168bd4}[data-theme=dark]{--bg:#08162d;--surface:#0B1D3E;--surface-2:#122a4a;--text-dim:#b7c8dd;--text-mute:#96afcc;--border:#29415f}.btn-primary{background:#FF6A00;color:#0B1D3E}.modal{max-width:700px;padding:30px;border:1px solid var(--border-strong)}.modal h3{font-size:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}.field label{font-size:14px;text-transform:none;letter-spacing:0;color:var(--text-dim)}.field input,.field textarea,.field select{font-size:16px;padding:12px}.modal-actions{position:sticky;bottom:-30px;background:var(--surface);padding:18px 0;margin-top:24px;flex-wrap:wrap;z-index:2}.modal-actions .btn{min-height:44px}.modal-actions .btn-danger{margin-right:auto}#historyLogSection{max-height:150px;overflow:auto}#issueModal .modal{max-width:640px!important}.analysis-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.analysis-kpis article{padding:20px;background:var(--surface-2);border-radius:12px}.analysis-kpis strong{display:block;font-size:25px;margin-top:8px}.analysis-table{width:100%;border-collapse:collapse}.analysis-table td,.analysis-table th{padding:14px;text-align:left;border-bottom:1px solid var(--border)}.analysis-note{color:var(--text-dim);margin:16px 0}.analysis-meter{display:block;height:6px;background:var(--accent);border-radius:5px;margin-top:8px}#analyticsReport h3{margin:28px 0 12px}@media(max-width:900px){.analysis-kpis{grid-template-columns:repeat(2,1fr)}}
 </style><style>[hidden]{display:none!important}</style><style>.quick-views{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.search-help{color:var(--text-dim);margin:14px 0 20px;line-height:1.6}.search{max-width:500px;min-width:220px}</style><style>#page-orders[data-view="archive"] .tiles,#page-orders[data-view="archive"] .quick-views,#page-orders[data-view="archive"] #warrantyReminder{display:none!important}</style><style>body[data-crm-page]:not([data-crm-page="orders"]) .requests-panel{display:none}#historyLogSection{max-height:none;margin-top:25px;padding:20px;background:var(--surface-2);border-radius:12px}#historyLogList{max-height:350px;overflow:auto;margin-top:18px}.client-event{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}.client-event time{font-size:14px;min-width:145px;color:var(--accent)}.client-event small{color:var(--text-dim)}.client-event p{margin:4px 0;white-space:pre-wrap}#arrivalStatus{margin:12px 0;color:var(--text-dim)}</style><style>.crm-brand{width:215px;height:54px}.crm-brand img.brand-clean{width:100%;height:100%;max-width:none;border-radius:0;object-fit:contain}</style></head>
-<body><div class="v2-banner"><span>ElectroByte v2.0 · Локальная база · Firebase отключён</span><div><button id="logout" type="button">Выйти на сайт</button></div></div>
+<body><div class="v2-banner"><span>ElectroByte CRM · защищённое облачное хранилище</span><div><button id="logout" type="button">Выйти на сайт</button></div></div>
 
 <header>
   <a class="crm-brand" href="/" aria-label="ElectroByte — на сайт"><img class="brand-clean" src="/img/brand/logo-transparent.png" alt="ElectroByte"></a>
@@ -520,22 +520,6 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
   </div>
 </div>
 
-<div class="modal-overlay" id="pinModal">
-  <div class="modal" style="max-width:340px;">
-    <h3 style="text-align:center;justify-content:center;">🔒 Введите PIN</h3>
-    <div class="hint" style="text-align:center;margin-bottom:6px;">Удаление заказа</div>
-    <div class="pin-display" id="pinDisplay"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
-    <div class="pin-error" id="pinError"></div>
-    <div class="pin-keypad">
-      <button class="pin-key" onclick="pinPress('1')">1</button><button class="pin-key" onclick="pinPress('2')">2</button><button class="pin-key" onclick="pinPress('3')">3</button>
-      <button class="pin-key" onclick="pinPress('4')">4</button><button class="pin-key" onclick="pinPress('5')">5</button><button class="pin-key" onclick="pinPress('6')">6</button>
-      <button class="pin-key" onclick="pinPress('7')">7</button><button class="pin-key" onclick="pinPress('8')">8</button><button class="pin-key" onclick="pinPress('9')">9</button>
-      <button class="pin-key empty"></button><button class="pin-key" onclick="pinPress('0')">0</button><button class="pin-key del" onclick="pinDelete()">⌫</button>
-    </div>
-    <div class="modal-actions" style="justify-content:center;margin-top:20px;"><button class="btn btn-ghost" onclick="closeModal('pinModal')">Отмена</button></div>
-  </div>
-</div>
-
 <div id="printArea" class="print-only"></div>
 <div class="toast" id="toast"></div>
 
@@ -550,7 +534,7 @@ let isAdmin = true;
 let tempPhotosBefore = [], tempPhotosAfter = [], tempExtraWorks = [];
 
 
-let pinBuffer = '', pendingDeleteId = null;
+let pendingDeleteId = null;
 
 const STATUSES = [
   { key: 'work', label: 'В работе' },
@@ -651,18 +635,8 @@ function onPhoneClick(phone) {
 
 // ============ РЕЖИМ АДМИНИСТРАТОРА ============
 async function toggleAdmin() {
-  if (isAdmin) {
-    isAdmin = false;
-    updateAdminUI();
-  } else {
-    const pin = prompt('Введите PIN администратора:');
-    if (await window.verifyPin(pin)) {
-      isAdmin = true;
-      updateAdminUI();
-    } else if (pin !== null) {
-      alert('Неверный PIN');
-    }
-  }
+  isAdmin = isAdmin ? false : await window.isOwnerSession();
+  updateAdminUI();
 }
 
 function updateAdminUI() {
@@ -938,7 +912,7 @@ async function saveOrder() {
       orders.unshift(newOrder);
       await FS.setDoc(FS.doc(FS.db, "orders", id), newOrder);
     }
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
   } catch (e) { console.error(e); setCloudStatus('error', 'Ошибка'); alert('Не удалось'); return; }
   closeModal('orderModal');
   renderAll();
@@ -959,7 +933,7 @@ async function duplicateOrder() {
     setCloudStatus('syncing', 'Сохранение...');
     orders.unshift(newOrder);
     await FS.setDoc(FS.doc(FS.db, "orders", id), newOrder);
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
     closeModal('orderModal');
     renderAll();
     showToast('Заказ продублирован');
@@ -1012,7 +986,7 @@ async function saveClientNotes() {
   try {
     setCloudStatus('syncing', 'Сохранение...');
     await FS.setDoc(FS.doc(FS.db, "clients", editingClientPhone), { phone: editingClientPhone, notes: text, updated: Date.now() });
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
     showToast('Заметки сохранены');
     if (text) { document.getElementById('clientNotesBox').style.display = 'block'; document.getElementById('clientNotesText').textContent = text; }
   } catch (e) { console.error(e); }
@@ -1044,7 +1018,7 @@ async function setOrderStatus(id, status) {
   try {
     setCloudStatus('syncing', 'Сохранение...');
     await FS.setDoc(FS.doc(FS.db, "orders", id), { status, updated: o.updated, historyLog: o.historyLog }, { merge: true });
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
   } catch (e) { setCloudStatus('error', 'Ошибка'); }
 }
 
@@ -1144,35 +1118,20 @@ async function confirmIssue() {
       extraWorks: o.extraWorks, photosAfter: o.photosAfter,
       historyLog: o.historyLog
     }, { merge: true });
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
   } catch (e) { console.error(e); setCloudStatus('error', 'Ошибка'); alert('Не удалось'); return; }
   closeModal('issueModal');
   issuingOrderId = null;
   renderAll();
 }
 
-// ============ PIN ============
-async function askDeletePin(id) {
-  const pin = prompt('Для удаления введите PIN администратора:');
-  if (pin === null) return;
-  if (!await window.verifyPin(pin)) { alert('Неверный PIN или превышен лимит попыток'); return; }
-  try {
-    await FS.deleteDoc(FS.doc(FS.db, 'orders', id));
-    orders = orders.filter(x => x.id !== id); renderAll();
-  } catch(e) { alert(e.message); }
+// ============ УДАЛЕНИЕ ЗАКАЗА ============
+async function deleteOrder(id) {
+  if (!await window.isOwnerSession()) { alert('Войдите в CRM через аккаунт владельца.'); return; }
+  if (!confirm('Удалить этот заказ? Это действие нельзя отменить.')) return;
+  try { await FS.deleteDoc(FS.doc(FS.db, 'orders', id)); orders=orders.filter(x=>x.id!==id); renderAll(); }
+  catch(e) { alert(e.message); }
 }
-function pinPress(d) {
-  if (pinBuffer.length >= 4) return;
-  pinBuffer += d;
-  updatePinDisplay();
-  if (pinBuffer.length === 4) setTimeout(checkPinAndDelete, 200);
-}
-function pinDelete() { pinBuffer = pinBuffer.slice(0, -1); updatePinDisplay(); }
-function updatePinDisplay() {
-  document.querySelectorAll('#pinDisplay .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < pinBuffer.length));
-}
-async function checkPinAndDelete() { closeModal("pinModal"); }
-
 // ============ РАСХОДЫ ============
 function openExpenseModal() {
   document.getElementById('expCategory').value = 'parts';
@@ -1200,7 +1159,7 @@ async function saveExpense() {
   try {
     setCloudStatus('syncing', 'Сохранение...');
     await FS.setDoc(FS.doc(FS.db, "expenses", id), expense);
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
   } catch (e) { setCloudStatus('error', 'Ошибка'); }
 }
 
@@ -1418,7 +1377,7 @@ document.getElementById('countOverdue').textContent=orders.filter(overdueOrder).
       ? '<span style="color:var(--warning)">0 ₽</span>' : fmt(o.price);
 
     const deleteBtn = (currentTab === 'history')
-      ? `<button class="order-delete" onclick="event.stopPropagation();askDeletePin('${o.id}')" title="Удалить">×</button>` : '';
+      ? `<button class="order-delete" onclick="event.stopPropagation();deleteOrder('${o.id}')" title="Удалить">×</button>` : '';
 
     return `
       <div class="order ${rowClass}" onclick="openOrderModal('${o.id}')">
@@ -1715,14 +1674,6 @@ function renderAll() {
 document.querySelectorAll('.modal-overlay').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
 });
-document.addEventListener('keydown', e => {
-  const pinModal = document.getElementById('pinModal');
-  if (!pinModal.classList.contains('active')) return;
-  if (e.key >= '0' && e.key <= '9') pinPress(e.key);
-  else if (e.key === 'Backspace') { e.preventDefault(); pinDelete(); }
-  else if (e.key === 'Escape') closeModal('pinModal');
-});
-
 // ============ ЗАГРУЗКА ============
 async function loadFromFirestore() {
   try {
@@ -1741,7 +1692,8 @@ async function loadFromFirestore() {
     orders.sort((a, b) => (b.created || 0) - (a.created || 0));
     expenses.sort((a, b) => (b.created || 0) - (a.created || 0));
     partsCatalog.sort((a, b) => (b.created || 0) - (a.created || 0));
-    setCloudStatus('online', 'Локальная база');
+    setCloudStatus('online', 'Firebase');
+    isAdmin = await window.isOwnerSession();
     updateAdminUI();
     renderAll();
     const savedSort = localStorage.getItem('crm_sort');
@@ -1758,7 +1710,7 @@ window.addEventListener('firebase-ready', () => loadFromFirestore());
 </script>
 
 <script>function showArchive(){switchPage('orders');document.body.dataset.crmPage='archive';currentTab='history';document.getElementById('page-orders').dataset.view='archive';renderAll();document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page==='archive'));}
-async function deleteOpenedOrder(){if(!editingId)return;if(!confirm('Удалить этот заказ? Это действие нельзя отменить.'))return;const id=editingId;await askDeletePin(id);if(!orders.some(o=>o.id===id)){closeModal('orderModal');editingId=null;}}
+async function deleteOpenedOrder(){if(!editingId)return;const id=editingId;await deleteOrder(id);if(!orders.some(o=>o.id===id)){closeModal('orderModal');editingId=null;}}
 function renderAnalytics(){
  const days=Number(document.getElementById('analyticsDays').value),now=Date.now(),since=days?now-days*86400000:0;
  const end=o=>o.issuedDate?new Date(o.issuedDate+'T12:00:00').getTime():(o.updated||o.created||0);
@@ -1811,6 +1763,6 @@ async function recordArrival(){
   await FS.setDoc(FS.doc(FS.db,'orders',o.id),patch,{merge:true});Object.assign(o,patch);renderHistoryLog(o);
  }catch(e){alert('Приём не сохранён: '+e.message);}finally{button.disabled=false;}
 }
-</script><script src="/crm/adapter.js"></script>
+</script><script type="module" src="/crm.js"></script>
 </body>
 </html>
