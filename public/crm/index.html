@@ -262,13 +262,13 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
 </style><style>
 .crm-brand{display:flex;align-items:center;gap:8px;width:210px;flex-shrink:0}.crm-brand img:first-child{width:55px;border-radius:8px}.crm-brand img:last-child{width:145px}.tile[data-tab=history]{display:none}.tiles{grid-template-columns:repeat(2,1fr)}
 :root{--accent:#00B3FF;--accent-hover:#168bd4}[data-theme=dark]{--bg:#08162d;--surface:#0B1D3E;--surface-2:#122a4a;--text-dim:#b7c8dd;--text-mute:#96afcc;--border:#29415f}.btn-primary{background:#FF6A00;color:#0B1D3E}.modal{max-width:700px;padding:30px;border:1px solid var(--border-strong)}.modal h3{font-size:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}.field label{font-size:14px;text-transform:none;letter-spacing:0;color:var(--text-dim)}.field input,.field textarea,.field select{font-size:16px;padding:12px}.modal-actions{position:sticky;bottom:-30px;background:var(--surface);padding:18px 0;margin-top:24px;flex-wrap:wrap;z-index:2}.modal-actions .btn{min-height:44px}.modal-actions .btn-danger{margin-right:auto}#historyLogSection{max-height:150px;overflow:auto}#issueModal .modal{max-width:640px!important}.analysis-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.analysis-kpis article{padding:20px;background:var(--surface-2);border-radius:12px}.analysis-kpis strong{display:block;font-size:25px;margin-top:8px}.analysis-table{width:100%;border-collapse:collapse}.analysis-table td,.analysis-table th{padding:14px;text-align:left;border-bottom:1px solid var(--border)}.analysis-note{color:var(--text-dim);margin:16px 0}.analysis-meter{display:block;height:6px;background:var(--accent);border-radius:5px;margin-top:8px}#analyticsReport h3{margin:28px 0 12px}@media(max-width:900px){.analysis-kpis{grid-template-columns:repeat(2,1fr)}}
-</style><style>[hidden]{display:none!important}</style><style>.quick-views{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.search-help{color:var(--text-dim);margin:14px 0 20px;line-height:1.6}.search{max-width:500px;min-width:220px}</style><style>#page-orders[data-view="archive"] .tiles,#page-orders[data-view="archive"] .quick-views,#page-orders[data-view="archive"] #warrantyReminder{display:none!important}</style><style>body[data-crm-page]:not([data-crm-page="orders"]) .requests-panel{display:none}#historyLogSection{max-height:none;margin-top:25px;padding:20px;background:var(--surface-2);border-radius:12px}#historyLogList{max-height:350px;overflow:auto;margin-top:18px}.client-event{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}.client-event time{font-size:14px;min-width:145px;color:var(--accent)}.client-event small{color:var(--text-dim)}.client-event p{margin:4px 0;white-space:pre-wrap}#arrivalStatus{margin:12px 0;color:var(--text-dim)}</style><style>.crm-brand{width:215px;height:54px}.crm-brand img.brand-clean{width:100%;height:100%;max-width:none;border-radius:0;object-fit:contain}</style></head>
-<body><div class="v2-banner"><span>ElectroByte CRM · защищённое облачное хранилище</span><div><button id="logout" type="button">Выйти на сайт</button></div></div>
+</style><style>[hidden]{display:none!important}</style><style>.quick-views{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.search-help{color:var(--text-dim);margin:14px 0 20px;line-height:1.6}.search{max-width:500px;min-width:220px}</style><style>#page-orders[data-view="archive"] .tiles,#page-orders[data-view="archive"] .quick-views,#page-orders[data-view="archive"] #warrantyReminder{display:none!important}</style><style>body[data-crm-page]:not([data-crm-page="orders"]) .requests-panel{display:none}#historyLogSection{max-height:none;margin-top:25px;padding:20px;background:var(--surface-2);border-radius:12px}#historyLogList{max-height:350px;overflow:auto;margin-top:18px}.client-event{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--border)}.client-event time{font-size:14px;min-width:145px;color:var(--accent)}.client-event small{color:var(--text-dim)}.client-event p{margin:4px 0;white-space:pre-wrap}#arrivalStatus{margin:12px 0;color:var(--text-dim)}</style><style>.crm-brand{width:215px;height:54px}.crm-brand img.brand-clean{width:100%;height:100%;max-width:none;border-radius:0;object-fit:contain}</style><link rel="stylesheet" href="/crm-responsive.css"></head>
+<body><div class="v2-banner"><span>ElectroByte · панель мастерской</span><div><button id="logout" type="button">Выйти на сайт</button></div></div>
 
 <header>
   <a class="crm-brand" href="/" aria-label="ElectroByte — на сайт"><img class="brand-clean" src="/img/brand/logo-transparent.png" alt="ElectroByte"></a>
   <div class="search">
-    <input type="text" id="searchInput" placeholder="Номер, телефон, название, неисправность…" aria-label="Поиск по всем заказам">
+    <input type="text" id="searchInput" placeholder="Поиск заказов" aria-label="Поиск по всем заказам">
   </div>
   <div class="nav-tabs">
     <button class="nav-tab active" data-page="orders" onclick="switchPage('orders')">Заказы</button>
@@ -277,8 +277,8 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
     <button class="nav-tab" data-page="catalog" onclick="switchPage('catalog')">Склад</button><button class="nav-tab" data-page="archive" onclick="showArchive()">История</button>
   </div>
   <div class="header-actions">
-    <div class="cloud-status syncing" id="cloudStatus">Загрузка...</div>
-    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <div class="cloud-status syncing" id="cloudStatus">Загрузка…</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">🌙</button>
     <button class="btn btn-primary" onclick="openOrderModal()" type="button">+ Новый заказ</button>
   </div>
 </header>
@@ -289,10 +289,10 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
     <div id="warrantyReminder"></div>
     <div class="tiles">
       <div class="tile" data-tab="work" onclick="switchTab('work')"><div class="tile-label">В работе</div><div class="tile-value accent" id="countWork">0</div></div>
-      <div class="tile" data-tab="ready" onclick="switchTab('ready')"><div class="tile-label">Готов</div><div class="tile-value warning" id="countReady">0</div></div>
+      <div class="tile" data-tab="ready" onclick="switchTab('ready')"><div class="tile-label">Готовы к выдаче</div><div class="tile-value warning" id="countReady">0</div></div>
       <div hidden class="tile" data-tab="history" onclick="switchTab('history')"><div class="tile-label">История</div><div class="tile-value success" id="countHistory">0</div></div>
     </div>
-    <div class="quick-views"><button class="btn btn-ghost" onclick="switchTab('overdue')">Требуют внимания <b id="countOverdue">0</b></button><button class="btn btn-ghost" onclick="switchTab('recent')">Последние завершённые</button></div><p class="search-help" id="searchHelp" role="status">Выберите статус или найдите заказ по номеру, телефону, названию или неисправности.</p><div hidden class="stat-line" id="stat30days">За 30 дней: <b>0</b> ремонтов</div>
+    <div hidden class="stat-line" id="stat30days">За 30 дней: <b>0</b> ремонтов</div>
     <div class="card">
       <div class="card-header">
         <div class="card-title"><span class="dot"></span><span id="listTitle">В работе</span></div>
@@ -301,8 +301,8 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
           <select class="sort-select" id="sortSelect" onchange="onSortChange()">
             <option value="date-desc">Новые сверху</option>
             <option value="date-asc">Старые сверху</option>
-            <option value="price-desc">Дорогие сверху</option>
-            <option value="price-asc">Дешёвые сверху</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="price-asc">Сначала дешевле</option>
             <option value="category">По категории</option>
             <option value="warranty">Гарантийные сверху</option>
           </select>
@@ -346,8 +346,8 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
           <select class="sort-select" id="financeSortSelect" onchange="onFinanceSortChange()">
             <option value="date-desc">Новые сверху</option>
             <option value="date-asc">Старые сверху</option>
-            <option value="price-desc">Дорогие сверху</option>
-            <option value="price-asc">Дешёвые сверху</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="price-asc">Сначала дешевле</option>
           </select>
         </div>
       </div>
@@ -380,22 +380,22 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
       <div class="field"><label>Категория</label>
         <select id="ordCategory"><option>Аккумулятор</option><option>Контроллер</option><option>Дисплей</option><option>Мотор-колесо</option><option>Другая техника</option>
           <option>Электросамокат</option><option>Электромопед</option><option>Электровелосипед</option>
-          <option>Гироскутер</option><option>Сигвей</option><option>Дрифт кар</option>
+          <option>Гироскутер</option><option>Сигвей</option><option>Дрифт-кар</option>
           <option>Электромашинка</option><option>RC-модель</option>
           <option>Зарядка</option><option>Запчасти</option><option>Аксессуары</option>
           <option>Другое</option>
         </select>
       </div>
       <div class="field"><label>Дата приёма</label><input type="date" id="ordDate"></div>
-      <div class="field"><label>Обещанная выдача</label><input type="date" id="ordPromisedDate"></div>
+      <div class="field"><label>Плановая дата выдачи</label><input type="date" id="ordPromisedDate"></div>
     </div>
     <div class="field"><label>Название</label><input type="text" id="ordModel" placeholder="Например: Kugoo M4 Pro"></div>
     <input type="hidden" id="ordTemplate" value="">
-    <div class="field"><label>Неисправность</label><textarea id="ordDesc" placeholder="Опишите проблему..."></textarea></div>
-    <div class="field"><label>Комплектация</label><textarea id="ordEquip" placeholder="Зарядка, ключ, пульт..."></textarea></div>
-    <div class="field"><label>Примерная стоимость ремонта (работа + материал)</label><input type="number" id="ordPrice" placeholder="0 ₽"></div>
+    <div class="field"><label>Неисправность</label><textarea id="ordDesc" placeholder="Опишите неисправность…"></textarea></div>
+    <div class="field"><label>Комплектация</label><textarea id="ordEquip" placeholder="Зарядное устройство, ключи, пульт…"></textarea></div>
+    <div class="field"><label>Предварительная стоимость работ и материалов</label><input type="number" id="ordPrice" placeholder="0 ₽"></div>
     <input type="checkbox" id="ordUrgent" hidden>
-    <div class="field"><label>Заметки мастера (клиент не видит)</label><textarea id="ordMasterNotes" placeholder="Внутренние пометки..."></textarea></div>
+    <div class="field"><label>Заметки мастера</label><textarea id="ordMasterNotes" placeholder="Внутренние заметки…"></textarea></div>
     <div class="section-label">Фото «до» (при приёмке)</div>
     <div class="photo-grid" id="photosBeforeGrid"></div>
     <input type="file" id="photoBeforeInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event,'before')">
@@ -414,7 +414,7 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
 
 <div class="modal-overlay" id="issueModal">
   <div class="modal" style="max-width:580px;">
-    <h3>Выдача заказа <span id="issueOrderId" class="order-id" style="cursor:pointer;" onclick="copyToClipboard('№' + document.getElementById('issueOrderId').textContent)" title="Нажми чтобы скопировать">—</span></h3>
+    <h3>Выдача заказа <span id="issueOrderId" class="order-id" style="cursor:pointer;" onclick="copyToClipboard('№' + document.getElementById('issueOrderId').textContent)" title="Нажмите, чтобы скопировать">—</span></h3>
     <label class="checkbox-line" style="margin-bottom:14px;">
       <input type="checkbox" id="issueWarranty" onchange="onWarrantyToggle()">
       <span>🛡 Гарантийный ремонт (бесплатно для клиента)</span>
@@ -427,17 +427,17 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
         <div class="hint" id="extraWorksHint"></div>
       </div>
       <div class="field">
-        <label>Затрачено на запчасти (₽)</label>
+        <label>Стоимость запчастей (₽)</label>
         <input type="number" id="issueCost" placeholder="0" oninput="calcProfit()">
       </div>
     </div>
     <div class="field">
-      <label>Расшифровка затрат (какие запчасти)</label>
+      <label>Использованные запчасти</label>
       <textarea id="issueCostBreakdown" placeholder="Контроллер 2500 ₽, датчик Холла 150 ₽..."></textarea>
     </div>
     <div class="field">
       <label>Имя помощника (если работал)</label>
-      <input type="text" id="issueAssistant" placeholder="Оставь пустым, если работал сам" oninput="onAssistantChange()">
+      <input type="text" id="issueAssistant" placeholder="Не заполняйте, если работали самостоятельно" oninput="onAssistantChange()">
     </div>
     <div id="assistantBlock" style="display:none;">
       <input type="checkbox" id="issueAssistantAuto" hidden>
@@ -447,7 +447,7 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
       </div>
     </div>
     <div class="issue-total">
-      <div class="issue-row"><span class="label">Клиент платит</span><span class="value" id="calcPrice">0 ₽</span></div>
+      <div class="issue-row"><span class="label">К оплате клиентом</span><span class="value" id="calcPrice">0 ₽</span></div>
       <div class="issue-row"><span class="label">— Запчасти</span><span class="value" style="color:var(--danger)" id="calcCost">0 ₽</span></div>
       <div class="issue-row"><span class="label">— Помощнику</span><span class="value" style="color:var(--danger)" id="calcAssistantPay">0 ₽</span></div>
       <div class="issue-row total"><span class="label">Чистая прибыль</span><span class="value" id="calcProfit">0 ₽</span></div>
@@ -510,7 +510,7 @@ button,input,select{font-size:14px}#requestsList{font-size:15px}.order-id,.order
     </div>
     <div class="field" style="margin-bottom:14px;">
       <label>Заметки о клиенте</label>
-      <textarea id="clientNotesInput" placeholder="Особенности, предпочтения..."></textarea>
+      <textarea id="clientNotesInput" placeholder="Особенности и предпочтения…"></textarea>
       <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="saveClientNotes()">💾 Сохранить заметки</button>
     </div>
     <div id="clientHistoryList"></div>
@@ -538,11 +538,11 @@ let pendingDeleteId = null;
 
 const STATUSES = [
   { key: 'work', label: 'В работе' },
-  { key: 'ready', label: 'Готов' },
+  { key: 'ready', label: 'Готов к выдаче' },
   { key: 'history', label: 'История' },
   { key: 'refused', label: 'Отказ' },
 ];
-const TAB_TITLES = { work: 'В работе', ready: 'Готов', history: 'История', refused: 'Отказы' };
+const TAB_TITLES = { work: 'В работе', ready: 'Готовы к выдаче', history: 'История', refused: 'Отказы' };
 const ASSISTANT_SHARE = 0.5;
 
 // ============ УТИЛИТЫ ============
@@ -805,7 +805,7 @@ function checkClientByPhone() {
   const found = orders.filter(o => cleanPhone(o.phone) === clean);
   const clientNotes = clients[clean] || '';
   hintEl.innerHTML = found.length > 0
-    ? `✓ Клиент уже в базе — <b>${found.length}</b> заказ(ов). Последний: ${esc(found[0].category || '')} ${esc(fullModel(found[0]))}`
+    ? `✓ Клиент уже в базе. Заказов: <b>${found.length}</b>. Последний заказ: ${esc(found[0].category || '')} ${esc(fullModel(found[0]))}`
     : '';
   notesDisplay.innerHTML = clientNotes
     ? `<div class="client-notes-box"><div class="notes-label">📝 Заметки о клиенте</div>${esc(clientNotes)}</div>`
@@ -896,7 +896,7 @@ async function saveOrder() {
     photosBefore: tempPhotosBefore, updated: Date.now()
   };
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     if (editingId) {
       const o = orders.find(x => x.id === editingId);
       if (!o.historyLog) o.historyLog = [];
@@ -930,7 +930,7 @@ async function duplicateOrder() {
     historyLog: [{ ts: Date.now(), text: 'Заказ создан копированием' }],
     created: Date.now(), updated: Date.now() };
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     orders.unshift(newOrder);
     await FS.setDoc(FS.doc(FS.db, "orders", id), newOrder);
     setCloudStatus('online', 'Firebase');
@@ -984,7 +984,7 @@ async function saveClientNotes() {
   const text = document.getElementById('clientNotesInput').value.trim();
   clients[editingClientPhone] = text;
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     await FS.setDoc(FS.doc(FS.db, "clients", editingClientPhone), { phone: editingClientPhone, notes: text, updated: Date.now() });
     setCloudStatus('online', 'Firebase');
     showToast('Заметки сохранены');
@@ -1016,7 +1016,7 @@ async function setOrderStatus(id, status) {
   o.historyLog.push({ ts: Date.now(), text: `Статус: ${oldLabel} ${newLabel}` });
   renderAll();
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     await FS.setDoc(FS.doc(FS.db, "orders", id), { status, updated: o.updated, historyLog: o.historyLog }, { merge: true });
     setCloudStatus('online', 'Firebase');
   } catch (e) { setCloudStatus('error', 'Ошибка'); }
@@ -1109,7 +1109,7 @@ async function confirmIssue() {
   o.historyLog.push({ ts: Date.now(), text: `Выдан. Сумма: ${fmt(price)}, материал: ${fmt(cost)}, помощник: ${fmt(assistantPay)}` });
 
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     await FS.setDoc(FS.doc(FS.db, "orders", o.id), {
       price: o.price, cost: o.cost, costBreakdown: o.costBreakdown,
       assistant: o.assistant, assistantPay: o.assistantPay,
@@ -1157,7 +1157,7 @@ async function saveExpense() {
   closeModal('expenseModal');
   renderFinance();
   try {
-    setCloudStatus('syncing', 'Сохранение...');
+    setCloudStatus('syncing', 'Сохранение…');
     await FS.setDoc(FS.doc(FS.db, "expenses", id), expense);
     setCloudStatus('online', 'Firebase');
   } catch (e) { setCloudStatus('error', 'Ошибка'); }
@@ -1178,15 +1178,15 @@ function renderPartsCatalog() {
   const html = sorted.map(p => {
     const qty = Number(p.qty) || 0;
     const adminInfo = isAdmin ? `
-      <div style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-size:14px;text-align:right;" title="Закупка">${fmt(p.price)}</div>
-      <div style="font-family:'JetBrains Mono',monospace;color:var(--success);font-size:14px;text-align:right;" title="Продажа">${fmt(p.sellPrice)}</div>
-      <button class="btn btn-ghost btn-sm" onclick="editCatalogPart('${p.id}')">✎</button>
+      <div style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-size:14px;text-align:right;" class="warehouse-buy" title="Закупка">${fmt(p.price)}</div>
+      <div style="font-family:'JetBrains Mono',monospace;color:var(--success);font-size:14px;text-align:right;" class="warehouse-sell" title="Продажа">${fmt(p.sellPrice)}</div>
+      <button class="btn btn-ghost btn-sm" aria-label="Редактировать запчасть" onclick="editCatalogPart('${p.id}')">✎</button>
     ` : '';
 
     const gridTemplate = isAdmin ? '1fr 100px 80px 80px 60px' : '1fr 100px';
 
     return `
-      <div class="part-item" style="grid-template-columns:${gridTemplate};">
+      <div class="part-item warehouse-item" style="grid-template-columns:${gridTemplate};">
         <div class="part-name">${esc(p.name)}</div>
         <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
           <button class="btn btn-ghost btn-sm" onclick="changeQty('${p.id}', -1)" style="padding:2px 8px;font-size:16px;line-height:1;">−</button>
@@ -1199,7 +1199,7 @@ function renderPartsCatalog() {
   }).join('');
 
   const tableHead = isAdmin ? `
-    <div class="part-item" style="grid-template-columns:1fr 100px 80px 80px 60px;background:transparent;border-bottom:1px solid var(--border);border-radius:0;font-size:14px;text-transform:uppercase;color:var(--text-mute);font-weight:600;padding-bottom:8px;margin-bottom:6px;">
+    <div class="part-item warehouse-heading" style="grid-template-columns:1fr 100px 80px 80px 60px;background:transparent;border-bottom:1px solid var(--border);border-radius:0;font-size:14px;text-transform:uppercase;color:var(--text-mute);font-weight:600;padding-bottom:8px;margin-bottom:6px;">
       <div>Наименование</div>
       <div style="text-align:center;">Кол-во</div>
       <div style="text-align:right;">Закуп</div>
@@ -1327,8 +1327,6 @@ function renderOrders() {
   const list = document.getElementById('ordersList');
   const filtered = getFiltered();
   document.getElementById('listTitle').textContent = searchQuery?'Результаты по всем заказам':currentTab==='recent'?'Последние 10 завершённых':currentTab==='overdue'?'Требуют внимания':TAB_TITLES[currentTab] || 'Заказы';
-document.getElementById('searchHelp').textContent=searchQuery?'Поиск по всем статусам, включая историю. Найдено: '+filtered.length:currentTab==='overdue'?'Просрочена обещанная дата выдачи; если срок не указан — заказ находится в работе 14 дней или больше.':currentTab==='recent'?'10 последних завершённых заказов по дате выдачи. Полный список доступен во вкладке «История».':'Поиск по номеру, телефону, названию, категории и неисправности. Можно вводить несколько слов.';
-document.getElementById('countOverdue').textContent=orders.filter(overdueOrder).length;
   document.getElementById('listCount').textContent = filtered.length;
 
   const sortSel = document.getElementById('sortSelect');
@@ -1383,7 +1381,7 @@ document.getElementById('countOverdue').textContent=orders.filter(overdueOrder).
       <div class="order ${rowClass}" onclick="openOrderModal('${o.id}')">
         ${deleteBtn}
         <div class="order-main">
-          <span class="order-id" onclick="event.stopPropagation();copyToClipboard('№${o.autoId}')" title="Нажми чтобы скопировать">№${o.autoId || '0000'}</span>
+          <span class="order-id" onclick="event.stopPropagation();copyToClipboard('№${o.autoId}')" title="Нажмите, чтобы скопировать">№${o.autoId || '0000'}</span>
           <span class="order-category">${esc(o.category || '')}</span>
           <span class="order-phone" onclick="event.stopPropagation();onPhoneClick('${esc(o.phone)}')" title="1 клик — скопировать, 2 клика — позвонить">${esc(formatPhone(o.phone))}</span>
           <span class="order-model">${esc(fullModel(o))}</span>
@@ -1422,7 +1420,7 @@ function renderWarrantyReminder() {
   el.innerHTML = `
     <div class="warranty-block" onclick="switchTab('history')">
       <span class="w-icon">🛡</span>
-      <div>Гарантийные: <b>${reminders.length}</b> заказ(ов) старше 14 дней. Нажми, чтобы посмотреть.</div>
+      <div>Гарантийные заказы старше 14 дней: <b>${reminders.length}</b>. Нажмите, чтобы посмотреть.</div>
     </div>
   `;
 }
@@ -1474,7 +1472,7 @@ function renderFinance() {
       return `
         <div class="order" onclick="openOrderModal('${o.id}')" style="padding:12px 16px;">
           <div class="order-main" style="gap:12px;">
-            <span class="order-id" onclick="event.stopPropagation();copyToClipboard('№${o.autoId}')" title="Нажми чтобы скопировать">№${o.autoId}</span>
+            <span class="order-id" onclick="event.stopPropagation();copyToClipboard('№${o.autoId}')" title="Нажмите, чтобы скопировать">№${o.autoId}</span>
             <span class="order-phone" onclick="event.stopPropagation();onPhoneClick('${esc(o.phone)}')" title="1 клик — скопировать, 2 клика — позвонить">${esc(formatPhone(o.phone))}</span>
             <span class="order-model" style="font-size:14px;">${esc(model)}</span>
             <span class="order-price">${priceDisplay}</span>
@@ -1648,7 +1646,7 @@ function openPrintReceipt() {
       <tr><td style="padding:6px 0;font-weight:bold">Устройство:</td><td>${esc(o.category)} ${esc(fullModel(o))}</td></tr>
       <tr><td style="padding:6px 0;font-weight:bold">Неисправность:</td><td>${esc(o.desc || '—')}</td></tr>
       <tr><td style="padding:6px 0;font-weight:bold">Комплектация:</td><td>${esc(o.equip || '—')}</td></tr>
-      ${o.promisedDate ? `<tr><td style="padding:6px 0;font-weight:bold">Обещанная выдача:</td><td>${new Date(o.promisedDate).toLocaleDateString('ru-RU')}</td></tr>` : ''}
+      ${o.promisedDate ? `<tr><td style="padding:6px 0;font-weight:bold">Плановая дата выдачи:</td><td>${new Date(o.promisedDate).toLocaleDateString('ru-RU')}</td></tr>` : ''}
       <tr><td style="padding:6px 0;font-weight:bold">Примерная стоимость:</td><td>${fmt(o.price)}</td></tr>
       ${o.isUrgent ? '<tr><td style="padding:6px 0;font-weight:bold">⚡ Срочный:</td><td>ДА</td></tr>' : ''}
     </table>
@@ -1677,7 +1675,7 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 // ============ ЗАГРУЗКА ============
 async function loadFromFirestore() {
   try {
-    setCloudStatus('syncing', 'Загрузка...');
+    setCloudStatus('syncing', 'Загрузка…');
     const [ordersSnap, expensesSnap, catalogSnap, clientsSnap] = await Promise.all([
       FS.getDocs(FS.collection(FS.db, "orders")),
       FS.getDocs(FS.collection(FS.db, "expenses")),
@@ -1766,3 +1764,4 @@ async function recordArrival(){
 </script><script type="module" src="/crm.js"></script>
 </body>
 </html>
+
