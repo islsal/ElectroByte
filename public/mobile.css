@@ -50,10 +50,10 @@
   .route-close { min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 600px) {
-  .hero-content { padding-top: 32px; padding-bottom: 300px; }
+  .hero-content { padding-top: 32px; padding-bottom: 40px; }
   .hero .eyebrow { font-size: 11px; letter-spacing: 1.4px; margin-bottom: 18px; }
   .hero-content h1 { font-size: clamp(32px, 8.7vw, 48px); margin-bottom: 22px; }
-  .hero-image { top: auto; bottom: 0; right: 0; width: 100%; height: 300px; max-width: none; aspect-ratio: auto; opacity: 1; background-size: contain; background-position: center bottom; mask-image: linear-gradient(180deg, transparent, #000 22%, #000 82%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 82%, transparent); }
+  .hero-image { display: none; }
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .hero-actions .button { width: 100%; min-height: 52px; }
   .hero-note { margin-top: 22px; font-size: 13px; }
@@ -72,6 +72,7 @@
   .section-heading h2 br { display: none; }
   .button { touch-action: manipulation; }
 }
+html { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
